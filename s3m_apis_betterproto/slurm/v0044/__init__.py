@@ -250,158 +250,26 @@ class DiagBfExit(betterproto.Message):
 
 
 @dataclass(eq=False, repr=False)
+class JobsReq(betterproto.Message):
+    job_name: Optional[str] = betterproto.string_field(1, optional=True)
+    """Filter by a comma-separated list of job names."""
+
+    state: Optional[str] = betterproto.string_field(2, optional=True)
+    """Filter by a comma-separated list of job states."""
+
+    end_time: Optional[str] = betterproto.string_field(3, optional=True)
+    """Limit usage results to this end time as a UNIX timestamp."""
+
+    start_time: Optional[str] = betterproto.string_field(4, optional=True)
+    """Limit usage results to this start time as a UNIX timestamp."""
+
+
+@dataclass(eq=False, repr=False)
 class JobsResp(betterproto.Message):
     meta: "MetaResp" = betterproto.message_field(1)
     errors: List["ErrorResp"] = betterproto.message_field(2)
     warnings: List["WarningResp"] = betterproto.message_field(3)
-    jobs: List["SlurmJobDescription"] = betterproto.message_field(4)
-    last_backfill: "Uint64NoVal" = betterproto.message_field(5)
-    last_update: "Uint64NoVal" = betterproto.message_field(6)
-
-
-@dataclass(eq=False, repr=False)
-class SlurmJobDescription(betterproto.Message):
-    account: str = betterproto.string_field(1)
-    accrue_time: "Uint64NoVal" = betterproto.message_field(2)
-    admin_comment: str = betterproto.string_field(3)
-    allocating_node: str = betterproto.string_field(4)
-    array_job_id: "Uint32NoVal" = betterproto.message_field(5)
-    array_task_id: "Uint32NoVal" = betterproto.message_field(6)
-    array_max_tasks: "Uint32NoVal" = betterproto.message_field(7)
-    array_task_string: str = betterproto.string_field(8)
-    association_id: int = betterproto.int32_field(9)
-    batch_features: str = betterproto.string_field(10)
-    batch_flag: bool = betterproto.bool_field(11)
-    batch_host: str = betterproto.string_field(12)
-    flags: List[str] = betterproto.string_field(13)
-    burst_buffer: str = betterproto.string_field(14)
-    burst_buffer_state: str = betterproto.string_field(15)
-    cluster: str = betterproto.string_field(16)
-    cluster_features: str = betterproto.string_field(17)
-    command: str = betterproto.string_field(18)
-    comment: str = betterproto.string_field(19)
-    container: str = betterproto.string_field(20)
-    container_id: str = betterproto.string_field(21)
-    contiguous: bool = betterproto.bool_field(22)
-    core_spec: int = betterproto.int32_field(23)
-    thread_spec: int = betterproto.int32_field(24)
-    cores_per_socket: "Uint32NoVal" = betterproto.message_field(25)
-    billable_tres: "Float64NoVal" = betterproto.message_field(26)
-    cpus_per_task: "Uint32NoVal" = betterproto.message_field(27)
-    cpu_frequency_minimum: "Uint32NoVal" = betterproto.message_field(28)
-    cpu_frequency_maximum: "Uint32NoVal" = betterproto.message_field(29)
-    cpu_frequency_governor: "Uint32NoVal" = betterproto.message_field(30)
-    cpus_per_tres: str = betterproto.string_field(31)
-    cron: str = betterproto.string_field(32)
-    deadline: "Uint64NoVal" = betterproto.message_field(33)
-    delay_boot: "Uint32NoVal" = betterproto.message_field(34)
-    dependency: str = betterproto.string_field(35)
-    derived_exit_code: "ExitCode" = betterproto.message_field(36)
-    eligible_time: "Uint64NoVal" = betterproto.message_field(37)
-    end_time: "Uint64NoVal" = betterproto.message_field(38)
-    excluded_nodes: str = betterproto.string_field(39)
-    exit_code: "ExitCode" = betterproto.message_field(40)
-    extra: str = betterproto.string_field(41)
-    failed_node: str = betterproto.string_field(42)
-    features: str = betterproto.string_field(43)
-    federation_origin: str = betterproto.string_field(44)
-    federation_siblings_active: str = betterproto.string_field(45)
-    federation_siblings_viable: str = betterproto.string_field(46)
-    gres_detail: List[str] = betterproto.string_field(47)
-    group_id: int = betterproto.uint32_field(48)
-    group_name: str = betterproto.string_field(49)
-    het_job_id: "Uint32NoVal" = betterproto.message_field(50)
-    het_job_id_set: str = betterproto.string_field(51)
-    het_job_offset: "Uint32NoVal" = betterproto.message_field(52)
-    job_id: int = betterproto.uint32_field(53)
-    job_resources: "SlurmJobDescriptionResources" = betterproto.message_field(54)
-    job_size_str: List[str] = betterproto.string_field(55)
-    job_state: List[str] = betterproto.string_field(56)
-    last_sched_evaluation: "Uint64NoVal" = betterproto.message_field(57)
-    licenses: str = betterproto.string_field(58)
-    mail_type: List[str] = betterproto.string_field(59)
-    mail_user: str = betterproto.string_field(60)
-    max_cpus: "Uint32NoVal" = betterproto.message_field(61)
-    max_nodes: "Uint32NoVal" = betterproto.message_field(62)
-    mcs_label: str = betterproto.string_field(63)
-    memory_per_tres: str = betterproto.string_field(64)
-    name: str = betterproto.string_field(65)
-    network: str = betterproto.string_field(66)
-    nodes: str = betterproto.string_field(67)
-    nice: int = betterproto.int32_field(68)
-    tasks_per_core: "Uint32NoVal" = betterproto.message_field(69)
-    tasks_per_tres: "Uint32NoVal" = betterproto.message_field(70)
-    tasks_per_node: "Uint32NoVal" = betterproto.message_field(71)
-    tasks_per_socket: "Uint32NoVal" = betterproto.message_field(72)
-    tasks_per_board: "Uint32NoVal" = betterproto.message_field(73)
-    cpus: "Uint32NoVal" = betterproto.message_field(74)
-    node_count: "Uint32NoVal" = betterproto.message_field(75)
-    tasks: "Uint32NoVal" = betterproto.message_field(76)
-    partition: str = betterproto.string_field(77)
-    prefer: str = betterproto.string_field(78)
-    memory_per_cpu: "Uint64NoVal" = betterproto.message_field(79)
-    memory_per_node: "Uint64NoVal" = betterproto.message_field(80)
-    minimum_cpus_per_node: "Uint32NoVal" = betterproto.message_field(81)
-    minimum_tmp_disk_per_node: "Uint32NoVal" = betterproto.message_field(82)
-    preempt_time: "Uint64NoVal" = betterproto.message_field(83)
-    preemptable_time: "Uint64NoVal" = betterproto.message_field(84)
-    pre_sus_time: "Uint64NoVal" = betterproto.message_field(85)
-    hold: bool = betterproto.bool_field(86)
-    priority: "Uint32NoVal" = betterproto.message_field(87)
-    profile: List[str] = betterproto.string_field(89)
-    qos: str = betterproto.string_field(90)
-    reboot: bool = betterproto.bool_field(91)
-    required_nodes: str = betterproto.string_field(92)
-    required_switches: int = betterproto.int32_field(93)
-    requeue: bool = betterproto.bool_field(94)
-    resize_time: "Uint64NoVal" = betterproto.message_field(95)
-    restart_cnt: int = betterproto.int32_field(96)
-    resv_name: str = betterproto.string_field(97)
-    scheduled_nodes: str = betterproto.string_field(98)
-    selinux_context: str = betterproto.string_field(99)
-    shared: List[str] = betterproto.string_field(100)
-    sockets_per_board: int = betterproto.int32_field(101)
-    sockets_per_node: "Uint32NoVal" = betterproto.message_field(102)
-    start_time: "Uint64NoVal" = betterproto.message_field(103)
-    state_description: str = betterproto.string_field(104)
-    state_reason: str = betterproto.string_field(105)
-    standard_error: str = betterproto.string_field(106)
-    standard_input: str = betterproto.string_field(107)
-    standard_output: str = betterproto.string_field(108)
-    submit_time: "Uint64NoVal" = betterproto.message_field(109)
-    suspend_time: "Uint64NoVal" = betterproto.message_field(110)
-    system_comment: str = betterproto.string_field(111)
-    time_limit: "Uint32NoVal" = betterproto.message_field(112)
-    time_minimum: "Uint32NoVal" = betterproto.message_field(113)
-    threads_per_core: "Uint32NoVal" = betterproto.message_field(114)
-    tres_bind: str = betterproto.string_field(115)
-    tres_per_job: str = betterproto.string_field(116)
-    tres_per_node: str = betterproto.string_field(117)
-    tres_per_socket: str = betterproto.string_field(118)
-    tres_per_task: str = betterproto.string_field(119)
-    tres_req_str: str = betterproto.string_field(120)
-    tres_alloc_str: str = betterproto.string_field(121)
-    user_id: int = betterproto.uint32_field(122)
-    user_name: str = betterproto.string_field(123)
-    maximum_switch_wait_time: int = betterproto.int32_field(124)
-    wckey: str = betterproto.string_field(125)
-    current_working_directory: str = betterproto.string_field(126)
-
-
-@dataclass(eq=False, repr=False)
-class SlurmJobDescriptionResources(betterproto.Message):
-    select_type: List[str] = betterproto.string_field(1)
-    cpus: int = betterproto.uint32_field(2)
-    threads_per_core: "Uint32NoVal" = betterproto.message_field(3)
-    nodes: "SlurmJobDescriptionResourcesNodes" = betterproto.message_field(4)
-
-
-@dataclass(eq=False, repr=False)
-class SlurmJobDescriptionResourcesNodes(betterproto.Message):
-    count: int = betterproto.int32_field(1)
-    list: str = betterproto.string_field(2)
-    whole: bool = betterproto.bool_field(3)
-    select_type: List[str] = betterproto.string_field(4)
+    jobs: List["SlurmDbJobDescription"] = betterproto.message_field(4)
 
 
 @dataclass(eq=False, repr=False)
@@ -459,6 +327,7 @@ class SlurmDbJobDescription(betterproto.Message):
     state: "SlurmDbJobDescriptionState" = betterproto.message_field(38)
     steps: List["SlurmDbJobDescriptionStep"] = betterproto.message_field(39)
     submit_line: str = betterproto.string_field(40)
+    tres: "SlurmDbJobDescriptionTres" = betterproto.message_field(41)
     used_gres: str = betterproto.string_field(42)
     user: str = betterproto.string_field(43)
     working_directory: str = betterproto.string_field(45)
@@ -516,6 +385,8 @@ class SlurmDbJobDescriptionTime(betterproto.Message):
     end: int = betterproto.int64_field(3)
     suspended: int = betterproto.int32_field(4)
     planned: "Uint64NoVal" = betterproto.message_field(5)
+    submission: int = betterproto.int64_field(6)
+    limit: "Uint32NoVal" = betterproto.message_field(7)
 
 
 @dataclass(eq=False, repr=False)
@@ -535,6 +406,20 @@ class SlurmDbJobDescriptionReservation(betterproto.Message):
 class SlurmDbJobDescriptionState(betterproto.Message):
     current: List[str] = betterproto.string_field(1)
     reason: str = betterproto.string_field(2)
+
+
+@dataclass(eq=False, repr=False)
+class SlurmDbJobDescriptionTres(betterproto.Message):
+    allocated: List["SlurmDbJobDescriptionTresResource"] = betterproto.message_field(1)
+    requested: List["SlurmDbJobDescriptionTresResource"] = betterproto.message_field(2)
+
+
+@dataclass(eq=False, repr=False)
+class SlurmDbJobDescriptionTresResource(betterproto.Message):
+    type: str = betterproto.string_field(1)
+    name: str = betterproto.string_field(2)
+    id: int = betterproto.int32_field(3)
+    count: int = betterproto.int64_field(4)
 
 
 @dataclass(eq=False, repr=False)
@@ -1035,7 +920,7 @@ class SlurmIndirectStub(betterproto.ServiceStub):
 
     async def get_jobs(
         self,
-        betterproto_lib_google_protobuf_empty: "betterproto_lib_google_protobuf.Empty",
+        jobs_req: "JobsReq",
         *,
         timeout: Optional[float] = None,
         deadline: Optional["Deadline"] = None,
@@ -1043,7 +928,7 @@ class SlurmIndirectStub(betterproto.ServiceStub):
     ) -> "JobsResp":
         return await self._unary_unary(
             "/olcf.s3m.slurm.v0044.SlurmIndirect/GetJobs",
-            betterproto_lib_google_protobuf_empty,
+            jobs_req,
             JobsResp,
             timeout=timeout,
             deadline=deadline,
@@ -1153,10 +1038,7 @@ class SlurmIndirectBase(ServiceBase):
     async def get_job(self, job_id_req: "JobIdReq") -> "JobIdResp":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
-    async def get_jobs(
-        self,
-        betterproto_lib_google_protobuf_empty: "betterproto_lib_google_protobuf.Empty",
-    ) -> "JobsResp":
+    async def get_jobs(self, jobs_req: "JobsReq") -> "JobsResp":
         raise grpclib.GRPCError(grpclib.const.Status.UNIMPLEMENTED)
 
     async def post_job_submit(self, job_submit_req: "JobSubmitReq") -> "JobSubmitResp":
@@ -1207,8 +1089,7 @@ class SlurmIndirectBase(ServiceBase):
         await stream.send_message(response)
 
     async def __rpc_get_jobs(
-        self,
-        stream: "grpclib.server.Stream[betterproto_lib_google_protobuf.Empty, JobsResp]",
+        self, stream: "grpclib.server.Stream[JobsReq, JobsResp]"
     ) -> None:
         request = await stream.recv_message()
         response = await self.get_jobs(request)
@@ -1275,7 +1156,7 @@ class SlurmIndirectBase(ServiceBase):
             "/olcf.s3m.slurm.v0044.SlurmIndirect/GetJobs": grpclib.const.Handler(
                 self.__rpc_get_jobs,
                 grpclib.const.Cardinality.UNARY_UNARY,
-                betterproto_lib_google_protobuf.Empty,
+                JobsReq,
                 JobsResp,
             ),
             "/olcf.s3m.slurm.v0044.SlurmIndirect/PostJobSubmit": grpclib.const.Handler(
