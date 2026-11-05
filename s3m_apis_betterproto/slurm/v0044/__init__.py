@@ -529,6 +529,10 @@ class JobSubmitReqJobDescription(betterproto.Message):
     standard_input: Optional[str] = betterproto.string_field(105, optional=True)
     standard_output: Optional[str] = betterproto.string_field(106, optional=True)
     standard_error: Optional[str] = betterproto.string_field(107, optional=True)
+    tres_per_socket: Optional[str] = betterproto.string_field(108, optional=True)
+    tres_per_task: Optional[str] = betterproto.string_field(109, optional=True)
+    tres_per_node: Optional[str] = betterproto.string_field(110, optional=True)
+    tres_per_job: Optional[str] = betterproto.string_field(111, optional=True)
 
 
 @dataclass(eq=False, repr=False)
