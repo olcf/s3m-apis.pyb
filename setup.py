@@ -23,7 +23,7 @@ setuptools.setup(
     install_requires=[
         "betterproto==2.0.0b7",
         "protobuf",
-        "certifi==2025.1.31"
+        "certifi>=2026.10.18"
     ],
     include_package_data=True,
     python_requires=">=3.9",
